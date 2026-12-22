@@ -1,10 +1,10 @@
 'use strict';
-var CACHE = 'adiss-trading-v2';
+var CACHE = 'adiss-trading-v3';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=2',
-  './app.js?v=2',
+  './styles.css?v=3',
+  './app.js?v=3',
   './manifest.webmanifest',
   './icons/icon.svg'
 ];

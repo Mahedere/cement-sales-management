@@ -314,9 +314,15 @@ function doLogout() {
   renderLogin();
 }
 function showApp() {
+  // Dismiss iOS keyboard + undo any keyboard scroll offset so the
+  // dashboard money values are visible immediately, no scrolling.
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   $('loginView').hidden = true;
   $('appView').hidden = false;
+  currentTab = 'home';
   renderAll();
+  $('view').scrollTop = 0;
+  window.scrollTo(0, 0);
 }
 
 /* ---------------- Header + nav ---------------- */
@@ -850,7 +856,17 @@ function init() {
   if (currentUser) showApp();
   else { $('loginView').hidden = false; renderLogin(); }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache optional */ });
+    // Force-update path: bypass HTTP cache for sw.js, check for a new
+    // version on every launch, and reload once when it takes control so
+    // a stale cached shell can never persist on the phone.
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (hadController && !reloaded) { reloaded = true; window.location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(function (reg) { if (reg.update) reg.update(); })
+      .catch(function () { /* offline cache optional */ });
   }
 }
 document.addEventListener('DOMContentLoaded', init);
