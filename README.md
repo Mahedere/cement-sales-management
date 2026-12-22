@@ -1,7 +1,7 @@
 # Adiss General Trading — Cement Sales Management
 
 A mobile-first, installable PWA for tracking cement sales: money collected,
-regular customers, credit balances, and stock. Built for two users, mostly on iPhone.
+regular customers, credit balances, and expenses. Built for two users, mostly on iPhone.
 No app store needed.
 
 Cement types: **Dangote, Habesha, Derba, Mugher** (bought from factories, resold).
@@ -10,16 +10,20 @@ Payments: bank transfer, Telebirr, cheque, cash. Sometimes credit, sometimes pay
 ## V1 — what's in this version
 
 - **Login** for 2 users (demo accounts, see below)
-- **Dashboard (money first):** collected today + this month, customers owe, stock left,
+- **Dashboard (money first):** collected today + this month, customers owe, expenses this month,
   quick actions (+ New Sale, + Customer), recent sales with PAID / PARTIAL / CREDIT status
 - **Sales:** full list with search, record a sale (customer, cement type, bags, price/bag,
   payment method, paid now → remaining balance and status calculated automatically),
-  record later payments against a sale with a balance
+  record later payments against a sale with a balance. **VAT toggle:** Without VAT or
+  With VAT 15% (Ethiopian) — bags × price is the before-VAT value; with VAT on, the form
+  shows before VAT, VAT amount, and after-VAT total, and balances use the after-VAT total
 - **Customers:** regulars with total bought / paid / owes, add customer, tap a customer
   to see their sales
-- **Stock:** bags per cement type, low-stock highlight, adjust stock (purchase in / remove).
-  Recording a sale reduces stock automatically
-- **Reports:** revenue, collected, outstanding, bags sold by type, CSV export of sales
+- **Expenses:** simple note-like tab for money spent buying cement (date, amount, category,
+  note), grouped by day with day totals, edit/delete. No balance checking against income
+- **Reports:** revenue, collected, outstanding, bags sold by type, expenses summary
+  (total, this month, and per-day count + total), CSV export of sales (with VAT columns)
+  and expenses
 - **English / Amharic** toggle and **light / dark** mode, both remembered
 - **Installable PWA:** manifest + service worker, works offline after first load
 
@@ -52,9 +56,8 @@ python3 -m http.server 8080
 3. Tap **Add to Home Screen**, then **Add**.
 4. The app gets its own icon and opens full-screen like a real app.
 
-> This repo is private, so GitHub Pages cannot serve it publicly. To give the owner a
-> link, host this folder on a free static host (e.g. Vercel/Netlify) or serve it from a
-> machine both phones can reach. That hosting choice is still to be made.
+> Live link: https://mahedere.github.io/cement-sales-management/ (GitHub Pages).
+> Demo logins are visible on the login screen; real logins come with Supabase.
 
 ## Tech
 
