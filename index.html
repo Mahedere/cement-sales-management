@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adiss General Trading — Cement Sales</title>
+<meta name="description" content="Cement sales tracker for Adiss General Trading: money collected, customers, credit balances and stock.">
+<meta name="theme-color" content="#0d9488">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Adiss Trading">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="shell">
+  <!-- Login -->
+  <section id="loginView" class="login-view" hidden>
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+      </div>
+      <h1 id="loginCompany">Adiss General Trading</h1>
+      <p class="muted" id="loginSubtitle">Cement Sales Management</p>
+      <form id="loginForm">
+        <label class="field"><span id="loginUserLabel">Username</span>
+          <input id="loginUser" type="text" autocomplete="username" autocapitalize="none" required>
+        </label>
+        <label class="field"><span id="loginPassLabel">Password</span>
+          <input id="loginPass" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="loginError" class="error" hidden></p>
+        <button type="submit" class="btn primary big" id="loginBtn">Sign In</button>
+      </form>
+      <div class="demo-box" id="demoBox"></div>
+      <div class="login-toggles">
+        <button type="button" class="chip-btn" id="loginLangBtn">EN | አማ</button>
+        <button type="button" class="chip-btn" id="loginThemeBtn" aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="appView" hidden>
+    <header id="appHeader"></header>
+    <main id="view"></main>
+    <nav id="bottomNav" aria-label="Main"></nav>
+  </section>
+</div>
+
+<!-- Bottom sheet for forms -->
+<div id="sheetBackdrop" hidden>
+  <div id="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div id="sheetContent"></div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
