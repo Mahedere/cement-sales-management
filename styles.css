@@ -14,20 +14,25 @@ html[data-theme="dark"]{
   --border:#1f2937; --chip:#1e293b; --shadow:none; --nav-shadow:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:var(--bg); color:var(--text); min-height:100dvh;
+  background:var(--bg); color:var(--text);
+  min-height:100vh; min-height:100dvh;
+  overscroll-behavior-y:none;
+  -webkit-text-size-adjust:100%;
 }
-#shell{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
+#shell{width:100%;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;overflow-x:hidden}
+#appView{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;width:100%}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit;max-width:100%}
 .muted{color:var(--muted)}
 .error{color:var(--danger);font-size:14px;margin:8px 0}
 
 /* ---------- Login ---------- */
-.login-view{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 18px}
-.login-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:34px 26px;width:100%;text-align:center}
+.login-view{min-height:100vh;min-height:100dvh;width:100%;display:flex;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.login-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:34px 26px;width:100%;max-width:420px;text-align:center}
 .login-logo{width:68px;height:68px;margin:0 auto 16px;border-radius:20px;background:linear-gradient(140deg,var(--teal),var(--teal-deep));color:#fff;display:flex;align-items:center;justify-content:center}
 .login-card h1{font-size:22px;margin:0 0 4px}
 .login-card .muted{margin:0 0 24px;font-size:14px}
@@ -53,10 +58,12 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.danger-ghost{background:var(--cred-bg);color:var(--cred-fg)}
 
 /* ---------- Header ---------- */
-#appHeader{padding:20px 18px 4px}
+#appHeader{padding:calc(16px + env(safe-area-inset-top)) 18px 4px;width:100%}
 .header-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.header-row>div:first-child{flex:1;min-width:0}
+.header-actions{flex:0 0 auto}
 .hello{font-size:12px;color:var(--muted)}
-.brand{font-size:16px;font-weight:800}
+.brand{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:38px;height:38px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--muted)}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:none}
@@ -64,25 +71,26 @@ input,select,textarea{font:inherit;color:inherit}
 .page-sub{font-size:13px;color:var(--muted);margin:0 2px}
 
 /* ---------- Main / cards ---------- */
-#view{padding:14px 18px 110px}
+#view{flex:1;width:100%;padding:14px 18px calc(112px + env(safe-area-inset-bottom))}
 .hero{border-radius:24px;padding:20px;color:#fff;background:linear-gradient(140deg,var(--teal-dark),#115e59 60%,var(--teal-deep))}
 .hero small{opacity:.85;font-size:12px}
 .hero .big{font-size:27px;font-weight:800;margin:5px 0 3px}
 .hero .sub{font-size:12px;opacity:.9}
 .kpis{display:flex;gap:12px;margin-top:12px}
-.kpi{flex:1;background:var(--card);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.kpi{flex:1;min-width:0;background:var(--card);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
 .kpi small{font-size:11px;color:var(--muted)}
-.kpi b{display:block;font-size:16px;margin-top:5px}
+.kpi b{display:block;font-size:16px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .tag{font-size:10px;font-weight:800;color:var(--teal)}
 .actions{display:flex;gap:12px;margin-top:12px}
-.actions .btn{flex:1}
+.actions .btn{flex:1;min-width:0}
 .sec{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px;font-size:15px;font-weight:800}
 .sec button{font-size:12px;color:var(--teal);font-weight:700}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:10px}
 .sale{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px;width:100%;text-align:left}
 .init{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 42px}
-.sale .name{font-size:14px;font-weight:700}
-.sale .sub{font-size:12px;color:var(--faint);margin-top:2px}
+.sale>span:nth-child(2){flex:1;min-width:0}
+.sale .name{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sale .sub{display:block;font-size:12px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sale .right{margin-left:auto;text-align:right;flex:0 0 auto}
 .sale .amt{font-size:14px;font-weight:800}
 .pill{font-size:9px;font-weight:800;padding:3px 8px;border-radius:99px;display:inline-block;margin-top:4px;letter-spacing:.03em}
@@ -90,7 +98,7 @@ input,select,textarea{font:inherit;color:inherit}
 .pill.partial{background:var(--part-bg);color:var(--part-fg)}
 .pill.credit{background:var(--cred-bg);color:var(--cred-fg)}
 .empty{text-align:center;color:var(--muted);padding:34px 16px;font-size:14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
-.search{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);outline:none;font-size:15px;margin-bottom:12px}
+.search{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);outline:none;font-size:16px;margin-bottom:12px}
 .search:focus{border-color:var(--teal)}
 
 /* ---------- Bottom nav (Instagram-style) ---------- */
@@ -106,7 +114,7 @@ input,select,textarea{font:inherit;color:inherit}
 /* ---------- Sheet / forms ---------- */
 #sheetBackdrop{position:fixed;inset:0;background:rgba(2,6,23,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 #sheetBackdrop[hidden]{display:none}
-#sheet{background:var(--bg);width:100%;max-width:480px;max-height:92dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom))}
+#sheet{background:var(--bg);width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:10px 20px calc(26px + env(safe-area-inset-bottom))}
 .sheet-handle{width:44px;height:5px;border-radius:99px;background:var(--border);margin:4px auto 16px}
 .sheet-title{font-size:19px;font-weight:800;margin:0 0 16px}
 .form-card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
@@ -116,18 +124,18 @@ input,select,textarea{font:inherit;color:inherit}
 .chip{border-radius:99px;padding:9px 15px;font-size:13px;background:var(--chip);color:var(--text);border:1.5px solid transparent}
 .chip.on{background:var(--teal);color:#fff;font-weight:800}
 .two-col{display:flex;gap:12px}
-.two-col>*{flex:1}
+.two-col>*{flex:1;min-width:0}
 .total-card{border-radius:20px;padding:17px 20px;color:#fff;background:linear-gradient(140deg,var(--teal-dark),var(--teal-deep));margin-bottom:12px}
 .total-card small{opacity:.85;font-size:12px}
 .total-card .big{font-size:24px;font-weight:800;margin-top:3px}
 .remaining{font-size:13px;margin-top:6px;font-weight:700}
 .remaining.warn{color:#fcd34d}
 .sheet-actions{display:flex;gap:12px;margin-top:16px}
-.sheet-actions .btn{flex:1}
+.sheet-actions .btn{flex:1;min-width:0}
 .detail-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
 .detail-row:last-child{border-bottom:none}
 .detail-row span:first-child{color:var(--muted)}
-.detail-row b{text-align:right}
+.detail-row{gap:14px}.detail-row b{text-align:right;min-width:0;overflow-wrap:anywhere}
 
 /* ---------- Stock / reports ---------- */
 .stock-row{display:flex;align-items:center;gap:12px}
@@ -152,3 +160,5 @@ input,select,textarea{font:inherit;color:inherit}
   #sheet{border-radius:28px;margin-bottom:22px}
   #sheetBackdrop{align-items:center}
 }
+
+img,svg,video{max-width:100%}

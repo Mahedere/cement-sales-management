@@ -1,10 +1,10 @@
 'use strict';
-var CACHE = 'adiss-trading-v1';
+var CACHE = 'adiss-trading-v2';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=1',
-  './app.js?v=1',
+  './styles.css?v=2',
+  './app.js?v=2',
   './manifest.webmanifest',
   './icons/icon.svg'
 ];
@@ -25,6 +25,17 @@ self.addEventListener('activate', function (event) {
 });
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+  // Navigations: network-first so a new deploy is never masked by a stale shell.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then(function (response) {
+        var copy = response.clone();
+        caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
+        return response;
+      }).catch(function () { return caches.match('./index.html'); })
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       var network = fetch(event.request).then(function (response) {
